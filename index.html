@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFB8A8">
+<meta name="robots" content="noindex">
+<title>마음챙김: 오늘 기분 어때요?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='13' fill='%23FF9C8A'/%3E%3Cpath d='M11 18q5 6 10 0M11 13v1M21 13v1' stroke='%23432B45' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="stage" aria-label="마음 친구">
+    <h1>오늘<br>기분 어때요?</h1>
+    <div class="buddy" id="buddy" aria-hidden="true"></div>
+    <p class="say" id="say" aria-live="polite">지금 마음과 닮은 얼굴을 골라 주세요.</p>
+  </section>
+
+  <section class="sheet">
+    <p class="notice" id="notice" hidden>아직 선생님의 스프레드시트와 연결되지 않았어요. config.js에 웹 앱 주소를 넣어 주세요.</p>
+
+    <form id="form" novalidate autocomplete="off">
+      <div class="who">
+        <fieldset data-field="grade">
+          <legend>학년</legend>
+          <div class="chips" id="grades"></div>
+          <p class="err" id="err-grade" hidden>학년을 골라 주세요.</p>
+        </fieldset>
+        <fieldset data-field="classNo">
+          <legend>반</legend>
+          <div class="chips" id="classes"></div>
+          <p class="err" id="err-classNo" hidden>반을 골라 주세요.</p>
+        </fieldset>
+        <div class="field" data-field="number">
+          <label for="number">번호</label>
+          <select id="number" name="number" aria-describedby="err-number"><option value="">선택</option></select>
+          <p class="err" id="err-number" hidden>번호를 골라 주세요.</p>
+        </div>
+        <div class="field" data-field="name">
+          <label for="name">이름</label>
+          <input id="name" name="name" type="text" maxlength="20" spellcheck="false" aria-describedby="err-name">
+          <p class="err" id="err-name" hidden>이름을 적어 주세요.</p>
+        </div>
+      </div>
+
+      <fieldset data-field="mood">
+        <legend>오늘의 기분</legend>
+        <div class="moods" id="moods"></div>
+        <p class="err" id="err-mood" hidden>기분을 하나 골라 주세요.</p>
+      </fieldset>
+
+      <div class="field" data-field="reason">
+        <label for="reason" id="reasonLabel">왜 그런 기분이 들었나요?</label>
+        <textarea id="reason" name="reason" rows="4" maxlength="500" placeholder="한 줄만 적어도 괜찮아요." aria-describedby="err-reason privacy"></textarea>
+        <p class="err" id="err-reason" hidden>이유를 짧게라도 적어 주세요.</p>
+      </div>
+
+      <p class="privacy" id="privacy">적은 내용은 선생님의 스프레드시트에 저장돼요.</p>
+      <p class="fail" id="fail" role="alert" hidden></p>
+      <button class="send" id="send" type="submit">선생님께 보내기</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h2 id="doneTitle" tabindex="-1">선생님께 보냈어요</h2>
+      <p>오늘 마음을 들려줘서 고마워요.</p>
+      <div class="help">
+        <p>선생님이 바로 확인하지 못할 수도 있어요. 지금 많이 힘들다면 가까운 선생님께 직접 말하거나 전화해 주세요. 24시간 열려 있어요.</p>
+        <ul>
+          <li><a href="tel:1388">1388</a> 청소년상담전화</li>
+          <li><a href="tel:109">109</a> 자살예방 상담전화</li>
+        </ul>
+      </div>
+      <button class="send" id="again" type="button">처음 화면으로</button>
+    </div>
+  </section>
+</main>
+<noscript>이 페이지를 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
